@@ -1,0 +1,42 @@
+---
+layout: null
+sitemap: false
+---
+
+# MRZ Scanner - Web Edition (v4.x)
+
+> This Layer URL: https://www.dynamsoft.com/mrz-scanner/docs/web/
+
+This documentation covers Dynamsoft MRZ Scanner v4.x for the web (JavaScript). The MRZ Scanner is a ready-made scanner with a user interface. It reads the machine-readable zone of passports, visas, and ID cards.
+
+**Language Edition:**
+- JavaScript user guide: https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner.md
+- JavaScript API reference: https://www.dynamsoft.com/mrz-scanner/docs/web/api/mrz-scanner.md
+
+## LLM Guidance
+
+- The npm package is `dynamsoft-mrz-scanner`. The primary class is `MRZScanner`. Create it with an `MRZScannerConfig` that holds the license key, then await `launch()`.
+- `launch()` without an argument opens the camera view. `launch(imageSource)` reads a still image.
+- `launch()` resolves with an `MRZResult`, which holds the status, the parsed fields in `data`, and methods that return the images. The application shows the result itself, because version 4 has no result view.
+- `launch()` releases the scanner when it resolves. The same instance can launch again.
+- If `engineResourcePaths` is not set, the engine files load from a CDN, also after an installation from npm.
+- The scanner needs a secure context (HTTPS) for the camera and the license.
+- Code for version 3 does not work with version 4 without changes: https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner-upgrade-guide.md
+
+## Related Layers
+
+**Other MRZ Scanner Editions:**
+- Mobile Editions: https://www.dynamsoft.com/mrz-scanner/docs/mobile/llms.txt
+
+**Workflow Layer (CaptureVisionRouter):**
+- Server Editions: https://www.dynamsoft.com/capture-vision/docs/server/llms.txt
+- Web Editions: https://www.dynamsoft.com/capture-vision/docs/web/llms.txt
+- Mobile Editions: https://www.dynamsoft.com/capture-vision/docs/mobile/llms.txt
+
+**Core Concepts & Parameter Layer:**
+- Parameter & Architecture Reference: https://www.dynamsoft.com/capture-vision/docs/core/llms.txt
+
+## Pages
+
+{% for article in site.pages %}{% if article.title and article.url != '/search.html' %}{% unless article.ignore or article.url contains '-v1' or article.url contains '-v2' or article.url contains '-v3' %}- [{{article.title}}](https://www.dynamsoft.com{{ article.url | relative_url | replace: '.html', '.md' }}): {{ article.description }}{% endunless %}{% endif %}
+{% endfor %}
